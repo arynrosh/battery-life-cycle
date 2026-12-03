@@ -5,7 +5,8 @@ data/processed/*
 !data/processed/.gitkeep
 
 # training outputs (commit metrics.json / plots selectively if you want them in the report)
-outputs/
+outputs/*
+!outputs/diagnosis/
 *.pt
 
 __pycache__/
