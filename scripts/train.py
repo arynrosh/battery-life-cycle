@@ -28,7 +28,9 @@ from torch.utils.data import DataLoader  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from soc.data import Standardizer, TabularDataset, WindowDataset, split_frames  # noqa: E402
-from soc.features import BASE_FEATURES, feature_columns  # noqa: E402
+from soc.features import (BASE_FEATURES, add_charge_features_per_run,  # noqa: E402
+                          add_resistance_features_per_run, add_warming_features_per_run,
+                          feature_columns)  # noqa: E402
 from soc.metrics import per_run_table, soc_metrics  # noqa: E402
 from soc.models import FNN, LSTMRegressor, count_params, pick_device  # noqa: E402
 
@@ -118,12 +120,22 @@ def main():
     print(f"seed {seed} -> {out_dir}")
 
     data = pd.read_parquet(cfg["processed_path"])
+    charge_windows = cfg.get("charge_windows_s") or []
+    if charge_windows:
+        data = add_charge_features_per_run(data, charge_windows)
+    warming = cfg.get("warming_features") or []
+    if warming:
+        slopes = [int(f[len("dTdt_"):-1]) for f in warming if f.startswith("dTdt_")]
+        data = add_warming_features_per_run(data, slopes)
+    response = cfg.get("response_features") or []
+    if response:
+        data = add_resistance_features_per_run(data)
     splits = split_frames(data, cfg["split"])
     for k, v in splits.items():
         print(f"{k:5s}: {v.run_id.nunique():2d} runs, {len(v):,} samples")
 
     # LSTM sees raw V/I/T and learns its own memory; the others get rolling means.
-    cols = BASE_FEATURES if args.model == "lstm" else feature_columns(cfg["rolling_windows_s"])
+    cols = BASE_FEATURES if args.model == "lstm" else feature_columns(cfg["rolling_windows_s"], charge_windows, warming, response)
     scaler = Standardizer().fit(splits["train"][cols].to_numpy())
     X = {k: scaler(v[cols].to_numpy()) for k, v in splits.items()}
     Y = {k: v.soc.to_numpy() for k, v in splits.items()}
