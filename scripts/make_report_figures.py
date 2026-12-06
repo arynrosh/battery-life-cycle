@@ -33,7 +33,7 @@ W = 3.5  # column width, inches
 
 # ---------------- style ----------------
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
-TEMP_C = {-20: "#1757ac", -10: "#519ced", 0: "#00a888", 10: "#f47230", 25: "#c42b2c"}
+TEMP_C = {-20: "#1757ac", -10: "#519ced", 0: "#00a888", 10: "#f47230", 25: "#c42b2c", 40: "#8e2a6e"}
 MODEL_C = {"true": INK, "ridge": "#8c8c8c", "fnn": "#257de0", "lstm": "#f47230"}
 CAT = ["#257de0", "#f47230", "#00b894", "#6a4ce2"]
 plt.rcParams.update({
@@ -153,7 +153,7 @@ save(fig, "fig01_ridge_vs_fnn_m20C.png")
 # ---------------- Fig. 2: FNN error vs time, cold and warm ----------------
 fig, axes = plt.subplots(2, 1, figsize=(W, 3.6), sharex=True, sharey=True)
 drive = test[~test.rest & (test.t_min < 60)]
-for ax, temps, name in [(axes[0], [-20, -10, 0], "Cold test runs"), (axes[1], [10, 25], "Warm test runs")]:
+for ax, temps, name in [(axes[0], [-20, -10, 0], "Cold test runs"), (axes[1], [10, 25, 40], "Warm test runs")]:
     shade_window(ax, label=False)
     for t in temps:
         x, y = binned(drive[drive.ambient_c == t], "err_fnn", 1)
@@ -211,7 +211,7 @@ deep_dive(run(-20, "HWFET"), 20, "fig03_deep_dive_m20C_HWFET.png", "−20 °C HW
 
 # ---------------- Fig. 4: HWFET at every temperature ----------------
 fig, axes = plt.subplots(3, 1, figsize=(W, 4.4), sharex=True)
-for t in [-20, -10, 0, 10]:
+for t in [-20, -10, 0, 10, 40]:
     g = run(t, "HWFET")
     g = g[g.t_min <= 20]
     kw = dict(color=TEMP_C[t], lw=1.3 if t == -20 else 1.0, label=T(t))
@@ -227,13 +227,13 @@ axes[2].set_ylabel("Temperature rise (°C)")
 axes[2].set_title("Cell warming since start of run")
 axes[2].set_xlabel("Time from start of run (min)")
 axes[0].set_title("Prediction error (30 s mean)", pad=14)
-top_legend(axes[0], 4)
+top_legend(axes[0], 5)
 fig.align_ylabels(axes)
 fig.tight_layout(h_pad=0.6)
 save(fig, "fig04_hwfet_compare_temps.png")
 
 # ---------------- Fig. 5: recovery at −20 °C ----------------
-RECOVERY = {"HWFET": 8.33, "LA92": 8.83, "UDDS": 7.18, "US06": 15.43}  # neg_temp_analysis, seed 5
+RECOVERY = {"HWFET": 8.47, "LA92": 8.92, "UDDS": 9.02, "US06": 15.43}  # neg_temp_analysis, seed 5, 40 °C baseline
 fig, axes = plt.subplots(3, 1, figsize=(W, 4.4), sharex=True)
 for c, (cyc, rec) in zip(CAT, RECOVERY.items()):
     g = run(-20, cyc)
@@ -263,7 +263,7 @@ save(fig, "fig05_recovery_m20C.png")
 # ---------------- Fig. 6: warm error, first 20 min ----------------
 fig, ax = plt.subplots(figsize=(W, 2.2))
 d20 = test[~test.rest & (test.t_min < 20)]
-for t in [0, 10, 25]:
+for t in [0, 10, 25, 40]:
     x, y = binned(d20[d20.ambient_c == t], "err_fnn", 0.5)
     ax.plot(x, y, color=TEMP_C[t], label=T(t))
 for w, lab in [(0.5, "30 s"), (2, "120 s"), (5, "300 s")]:
@@ -287,7 +287,7 @@ deep_dive(run(10, "US06"), None, "fig07_warm_deep_dive_10C_US06.png", "10 °C US
 
 # ---------------- Fig. 8: US06 against true SOC ----------------
 fig, axes = plt.subplots(2, 1, figsize=(W, 3.6), sharex=True)
-for t in [-20, -10, 0, 10, 25]:
+for t in [-20, -10, 0, 10, 25, 40]:
     g = run(t, "US06")
     g = g[~g.rest]
     kw = dict(color=TEMP_C[t], lw=1.5 if t == 10 else 0.9, label=T(t))
@@ -335,7 +335,7 @@ save(fig, "fig09_feat_ab_examples.png")
 
 # ---------------- Fig. 10: feature groups on validation ----------------
 val = label(splits["val"])
-COLD, WARM_ = [-20, -10, 0], [10, 25]
+COLD, WARM_ = [-20, -10, 0], [10, 25, 40]
 
 
 def val_curve(tags_dirs, seeds):
