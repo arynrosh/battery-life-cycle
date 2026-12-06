@@ -12,7 +12,7 @@ split:
   train: [Mixed1, Mixed2, Mixed3, Mixed4, Mixed5, Mixed6, Mixed7]
   val:   [Mixed8]
   test:  [UDDS, HWFET, LA92, US06]
-  temps: [-20, -10, 0, 10, 25]   # ambient temps to include (40 °C dropped: no complete Mixed4-8 runs, so no 40 °C validation run)
+  temps: [-20, -10, 0, 10, 25, 40]   # ambient temps to include (results without 40 °C: results/exclude_40C.md)
 
 fnn:
   hidden: [64, 64, 32]
