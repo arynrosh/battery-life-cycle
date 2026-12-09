@@ -12,6 +12,12 @@ across six ambient temperatures, and diagnose **where, when and why** the error 
 > **ENGR 418 (Applied Machine Learning), UBC Okanagan.**
 > Siam Ibne Nasir (sub-zero temperature analysis) · Aryan Roshan (warm-temperature analysis, feature experiments, LSTM)
 
+## 🎥 Video presentation
+
+[![Watch the presentation on YouTube](https://img.youtube.com/vi/GDkyuXR2anw/hqdefault.jpg)](https://youtu.be/GDkyuXR2anw)
+
+▶️ **[Watch on YouTube](https://youtu.be/GDkyuXR2anw)**
+
 ---
 
 ## Contents
