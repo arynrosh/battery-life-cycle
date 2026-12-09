@@ -515,7 +515,7 @@ python scripts/train.py --model fnn --epochs 2          # quick smoke test
 v2, 2020, doi: [10.17632/b5mj79w5w9.2](https://doi.org/10.17632/b5mj79w5w9.2). Tests performed at
 McMaster University, Hamilton, Ontario.
 
-**Related work**
+**Further reading**
 
 1. C. Vidal, O. Gross, R. Gu, P. J. Kollmeyer and A. Emadi, "xEV Li-ion battery low-temperature effects—Review," *IEEE Trans. Veh. Technol.*, vol. 68, no. 5, pp. 4560–4572, 2019.
 2. E. Chemali, P. J. Kollmeyer, M. Preindl and A. Emadi, "State-of-charge estimation of Li-ion batteries using deep neural networks: A machine learning approach," *J. Power Sources*, vol. 400, pp. 242–255, 2018.
