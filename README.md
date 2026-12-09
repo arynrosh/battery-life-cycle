@@ -55,7 +55,7 @@ deterministic, so it is a single run). Source: [`results/include_40C.md`](result
 | 40 °C | 4.46 | **1.58 ± 0.11** | 1.96 ± 0.18 |
 | Parameters | 10 | 6,913 | 51,009 |
 
-**In one paragraph:** the FNN cuts the ridge error by about 3×, but its error at −20 °C is about
+**Key Finding:** the FNN cuts the ridge error by about 3×, but its error at −20 °C is about
 twice its error at 0–40 °C. Half of the −20 °C squared error happens in the **first 10 minutes**
 of each run, which is only about 12 % of the data. Three engineered feature groups did not help.
 An LSTM, which sees the last 120 s of raw measurements, cuts the −20 °C RMSE by 47 %, but it is
